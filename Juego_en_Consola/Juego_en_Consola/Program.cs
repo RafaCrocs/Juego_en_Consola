@@ -14,20 +14,15 @@ namespace Juego_en_Consola
                 //CREAR OBJETO RANDOM
                 Random random = new Random();
 
-                //PEDIR DATOS AL USUARIO
-                Console.Write("Alto: ");
-                int alto = int.Parse(Console.ReadLine()!);
-                Console.Write("Ancho: ");
-                int ancho = int.Parse(Console.ReadLine()!);
-                Console.Clear();
+                
 
                 //CLASE ENEMIGO Y JUGADOR
-                Enemigo enemigo = new Enemigo();
+                Manzana enemigo = new Manzana();
                 Jugador jugador = new Jugador();
 
 
                 //CREAR OBJETO TABLA
-                tabla tabla = new tabla(alto, ancho, enemigo, jugador);
+                tabla tabla = new tabla( enemigo, jugador);
 
 
                 //PUNTUACION INICIAL DEL JUGADOR
@@ -43,8 +38,8 @@ namespace Juego_en_Consola
                     //POSICION DEL ENEMIGO SIN REPEIR POSICIONES
                     while (a)
                     {
-                        enemigo.EjeX = random.Next(2, tabla.Ancho);
-                        enemigo.EjeY = random.Next(2, tabla.Alto);
+                        enemigo.EjeX = random.Next(2, 12);
+                        enemigo.EjeY = random.Next(2, 12);
                         if ((UltimoNumeroX != enemigo.EjeX) && (UltimoNumeroY != enemigo.EjeY))
                         {
                             if ((enemigo.EjeX != jugador.EjeX) || (enemigo.EjeY != jugador.EjeY))
@@ -73,7 +68,7 @@ namespace Juego_en_Consola
                         {
 
                             jugador.EjeY--;
-                            if (jugador.EjeY < 2)
+                            if (jugador.EjeY < 1)
                             {
                                 jugador.EjeY++;
                             }
@@ -83,7 +78,7 @@ namespace Juego_en_Consola
                         {
                             jugador.EjeY++;
 
-                            if (jugador.EjeY > tabla.Alto - 1)
+                            if (jugador.EjeY > 12 - 1)
                             {
                                 jugador.EjeY--;
                             }
@@ -93,7 +88,7 @@ namespace Juego_en_Consola
                         else if (tecla.Key == ConsoleKey.A)
                         {
                             jugador.EjeX--;
-                            if (jugador.EjeX < 2)
+                            if (jugador.EjeX < 1)
                             {
                                 jugador.EjeX++;
                             }
@@ -103,7 +98,7 @@ namespace Juego_en_Consola
                         else if (tecla.Key == ConsoleKey.D)
                         {
                             jugador.EjeX++;
-                            if (jugador.EjeX > tabla.Ancho - 1)
+                            if (jugador.EjeX > 12 - 1)
                             {
                                 jugador.EjeX--;
                             }

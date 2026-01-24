@@ -4,13 +4,13 @@ using System.Text;
 
 namespace Juego_en_Consola
 {
-    public class Enemigo
+    public class Manzana
     {
         public int EjeX { get; set; }
         public int EjeY { get; set; }
 
 
-        public Enemigo(int ejeX = 2, int ejeY = 2)
+        public Manzana(int ejeX = 2, int ejeY = 2)
         {
             EjeX = ejeX;
             EjeY = ejeY;

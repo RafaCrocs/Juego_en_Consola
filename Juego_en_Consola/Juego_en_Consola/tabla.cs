@@ -8,64 +8,60 @@ namespace Juego_en_Consola
 {
     public class tabla
     {
-        public int Alto { get; set; }
-        public int Ancho { get; set; }
-        public Enemigo Enemigo { get; set; }
+        public Manzana Enemigo { get; set; }
         public Jugador Jugador { get; set; }
 
+        public int[,] Matriz { get; }
+
         //CONSTRUCTOR
-        public tabla(int alto, int ancho, Enemigo enemigo, Jugador jugador)
+        public tabla( Manzana enemigo, Jugador jugador)
         {
-            Alto = alto;
-            Ancho = ancho;
             Enemigo = enemigo;
             Jugador = jugador;
+            Matriz = new int[12, 12];
 
-            
+
         }
 
         // METODO PARA DIBUJAR LA TABLA
-        public void dibujarTabla(Jugador jugador, Enemigo enemigo)
+        public void dibujarTabla(Jugador jugador, Manzana enemigo)
         {
-            /*
-            Array array1 = Array.CreateInstance(typeof(int), 10, 10);
-
-            int[,] matriz = new int[10, 10];
-
-            Posiciones predeterminadas
-            Cada 10 manzanas aumente la velocidad
-
-            */
-
-            for (int i = 1; i <= Alto; i++)
+            
+            for(int i = 0; i <= Matriz.GetLength(0); i++)
             {
-                for (int j = 1; j <= Ancho; j++)
+                for(int j = 0; j <= Matriz.GetLength(1); j++)
                 {
-                    
-                    if (i == 1 || i == Alto)
+
+                    if (i == 0 || i == Matriz.GetLength(0))
                     {
-                        Console.Write(((j == Ancho) ? "-\n" : "-"));
-                    }
-                    else if (j == 1 || j == Ancho)
-                    {
-                        Console.Write(((j == Ancho) ? "|\n" : "|"));
+                        Console.Write(((j == Matriz.GetLength(1)) ? "-\n" : "-"));
                     }
 
-                    else if (i == enemigo.EjeY && j == enemigo.EjeX)
+                    else if (j == 0 || j == Matriz.GetLength(1))
+                    {
+                        Console.Write(((j == Matriz.GetLength(1)) ? "|\n" : "|"));
+                    }
+
+                    else if(i == jugador.EjeY && j == jugador.EjeX)
+                    {
+                        Console.Write(Matriz[1,1]);
+                    }
+                    else if(i == enemigo.EjeY && j == enemigo.EjeX)
                     {
                         Console.Write("X");
-                    }
-                    else if (i == jugador.EjeY && j == jugador.EjeX)
-                    {
-                        Console.Write("O");
                     }
                     else
                     {
                         Console.Write(" ");
                     }
-
                 }
             }
+
+            
+
+            
+
+            
         }
     }
 }

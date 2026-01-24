@@ -10,11 +10,13 @@ namespace Juego_en_Consola
         public int EjeY { get; set; }
 
 
-        public Enemigo(int ejeX, int ejeY)
+        public Enemigo(int ejeX = 2, int ejeY = 2)
         {
             EjeX = ejeX;
             EjeY = ejeY;
+
         }
+
     }
 
 }

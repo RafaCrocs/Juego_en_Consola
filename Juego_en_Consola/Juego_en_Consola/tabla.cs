@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Juego_en_Consola
 {
@@ -9,18 +11,32 @@ namespace Juego_en_Consola
         public int Alto { get; set; }
         public int Ancho { get; set; }
         public Enemigo Enemigo { get; set; }
+        public Jugador Jugador { get; set; }
 
         //CONSTRUCTOR
-        public tabla(int alto, int ancho, Enemigo enemigo)
+        public tabla(int alto, int ancho, Enemigo enemigo, Jugador jugador)
         {
             Alto = alto;
             Ancho = ancho;
             Enemigo = enemigo;
+            Jugador = jugador;
+
+            
         }
 
         // METODO PARA DIBUJAR LA TABLA
-        public void dibujarTabla(Enemigo enemigo, int PejeX, int PejeY)
+        public void dibujarTabla(Jugador jugador, Enemigo enemigo)
         {
+            /*
+            Array array1 = Array.CreateInstance(typeof(int), 10, 10);
+
+            int[,] matriz = new int[10, 10];
+
+            Posiciones predeterminadas
+            Cada 10 manzanas aumente la velocidad
+
+            */
+
             for (int i = 1; i <= Alto; i++)
             {
                 for (int j = 1; j <= Ancho; j++)
@@ -39,7 +55,7 @@ namespace Juego_en_Consola
                     {
                         Console.Write("X");
                     }
-                    else if (i == PejeY && j == PejeX)
+                    else if (i == jugador.EjeY && j == jugador.EjeX)
                     {
                         Console.Write("O");
                     }
@@ -47,6 +63,7 @@ namespace Juego_en_Consola
                     {
                         Console.Write(" ");
                     }
+
                 }
             }
         }

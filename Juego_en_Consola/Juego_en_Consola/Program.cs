@@ -1,9 +1,12 @@
-﻿namespace Juego_en_Consola
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace Juego_en_Consola
 {
     internal class Program
     {
         static void Main(string[] args)
         {
+
             
 
             while (true)
@@ -16,74 +19,109 @@
                 int alto = int.Parse(Console.ReadLine()!);
                 Console.Write("Ancho: ");
                 int ancho = int.Parse(Console.ReadLine()!);
+                Console.Clear();
 
-                //Clase enemigo
-                Enemigo enemigo = new Enemigo(2, 2);
+                //CLASE ENEMIGO Y JUGADOR
+                Enemigo enemigo = new Enemigo();
+                Jugador jugador = new Jugador();
 
 
                 //CREAR OBJETO TABLA
-                tabla tabla = new tabla(alto, ancho, enemigo);
-                //POSICION INICIAL DEL JUGADOR
-                int PejeX = 2;
-                int PejeY = 2;
-                int puntuacion = 0;
-                //DIBUJAR TABLA EN POSICIONES ALEATORIAS
-                while (true)
-                {
+                tabla tabla = new tabla(alto, ancho, enemigo, jugador);
 
-                    enemigo.EjeX = random.Next(2, tabla.Ancho - 1);
-                    enemigo.EjeY = random.Next(2, tabla.Alto - 1);
+
+                //PUNTUACION INICIAL DEL JUGADOR
+                int puntuacion = 0;
+
+                while(true)
+                {
+                    bool a = true;
+                    int UltimoNumeroX = 0;
+                    int UltimoNumeroY = 0;
+
+
+                    //POSICION DEL ENEMIGO SIN REPEIR POSICIONES
+                    while (a)
+                    {
+                        enemigo.EjeX = random.Next(2, tabla.Ancho);
+                        enemigo.EjeY = random.Next(2, tabla.Alto);
+                        if ((UltimoNumeroX != enemigo.EjeX) && (UltimoNumeroY != enemigo.EjeY))
+                        {
+                            if ((enemigo.EjeX != jugador.EjeX) || (enemigo.EjeY != jugador.EjeY))
+                            {
+                                a = false;
+                                UltimoNumeroX = enemigo.EjeX;
+                                UltimoNumeroY = enemigo.EjeY;
+                            }
+                        }
+                        
+                    }
+
+
                     while (true)
                     {
 
                         Console.WriteLine("Score: " + puntuacion);
-                        tabla.dibujarTabla(enemigo, PejeX, PejeY);
+                        Console.WriteLine("Logintud: " + jugador.Longitud);
+                        tabla.dibujarTabla(jugador, enemigo);
                         Console.WriteLine("Usa las teclas W A S D para moverte");
                         ConsoleKeyInfo tecla = Console.ReadKey(true);
-                        if ((tecla.Key == ConsoleKey.W))
+                        
+
+                        // Movimientos sin salirse del borde
+                        if (tecla.Key == ConsoleKey.W)
                         {
-                            PejeY--;
-                            if (PejeY < 2)
+
+                            jugador.EjeY--;
+                            if (jugador.EjeY < 2)
                             {
-                                PejeY++;
+                                jugador.EjeY++;
                             }
+
                         }
                         else if (tecla.Key == ConsoleKey.S)
                         {
-                            PejeY++;
-                            if (PejeY > tabla.Alto - 1)
+                            jugador.EjeY++;
+
+                            if (jugador.EjeY > tabla.Alto - 1)
                             {
-                                PejeY--;
+                                jugador.EjeY--;
                             }
+
+
                         }
                         else if (tecla.Key == ConsoleKey.A)
                         {
-                            PejeX--;
-                            if (PejeX < 2)
+                            jugador.EjeX--;
+                            if (jugador.EjeX < 2)
                             {
-                                PejeX++;
+                                jugador.EjeX++;
                             }
+
+
                         }
                         else if (tecla.Key == ConsoleKey.D)
                         {
-                            PejeX++;
-                            if (PejeX > tabla.Ancho - 1)
+                            jugador.EjeX++;
+                            if (jugador.EjeX > tabla.Ancho - 1)
                             {
-                                PejeX--;
+                                jugador.EjeX--;
                             }
+
                         }
-                        if (enemigo.EjeX == PejeX && enemigo.EjeY == PejeY)
+                        if (enemigo.EjeX == jugador.EjeX && enemigo.EjeY == jugador.EjeY)
                         {
                             puntuacion++;
+                            jugador.Longitud++;
                             Console.Clear();
                             break;
                         }
                         Console.Clear();
-                    }
-                    
 
-                    
+                    }
+
                 }
+                
             }
         }
     }
